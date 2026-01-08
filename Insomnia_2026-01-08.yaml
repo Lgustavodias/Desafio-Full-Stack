@@ -1,0 +1,287 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Carteira Financeira(Full-stack teste)
+meta:
+  id: wrk_115c51cf449f4abd83918893669bca03
+  created: 1767878977434
+  modified: 1767878977434
+  description: ""
+collection:
+  - name: Auth
+    meta:
+      id: fld_4e5f4161ae5247da9ab9063aa4047373
+      created: 1767881115313
+      modified: 1767881115313
+      sortKey: -1767881115313
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/auth/signUp"
+        name: SignUp
+        meta:
+          id: req_f250efbe697e455289d0a55fdfeb3b0b
+          created: 1767879054527
+          modified: 1767882538332
+          isPrivate: false
+          description: ""
+          sortKey: -1767881137572
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: email
+              value: lu-gustavo2012@live.com
+              description: ""
+              disabled: false
+            - name: password
+              value: "123123"
+              description: ""
+              disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/auth/signIn"
+        name: SignIn
+        meta:
+          id: req_6cc1532dde684ffc838dced3f62a5dfc
+          created: 1767879180366
+          modified: 1767891537580
+          isPrivate: false
+          description: ""
+          sortKey: -1767881137472
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: email
+              value: lu-gustavo2012@live.com
+              description: ""
+              disabled: false
+            - name: password
+              value: "123123"
+              description: ""
+              disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Transaction
+    meta:
+      id: fld_662388eee50d48aeb42d6c576bbf986c
+      created: 1767881123369
+      modified: 1767881123369
+      sortKey: -1767881123369
+      description: ""
+    children:
+      - url: "{{ _.baseUrl }}/balance"
+        name: balance
+        meta:
+          id: req_fd3540749e35496f9273bb9734ebb30a
+          created: 1767881072590
+          modified: 1767891798019
+          isPrivate: false
+          description: ""
+          sortKey: -1767881183587
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6cc1532dde684ffc838dced3f62a5dfc',
+            'b64::JC50b2tlbi50b2tlbg==::46b', 'never', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/transactions"
+        name: index
+        meta:
+          id: req_9025375c14154654b509e0a8137f4108
+          created: 1767881074114
+          modified: 1767881325574
+          isPrivate: false
+          description: ""
+          sortKey: -1767881183612
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6cc1532dde684ffc838dced3f62a5dfc',
+            'b64::JC50b2tlbi50b2tlbg==::46b', 'never', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/transactions/reverse"
+        name: reverse
+        meta:
+          id: req_c33f07321d9e4b309a9881f7f4e5f1d9
+          created: 1767881077359
+          modified: 1767881444170
+          isPrivate: false
+          description: ""
+          sortKey: -1767881183762
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: transactionId
+              value: 25779855-28d7-4d3d-8c3c-6d23afc83ad7
+              description: ""
+              disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6cc1532dde684ffc838dced3f62a5dfc',
+            'b64::JC50b2tlbi50b2tlbg==::46b', 'never', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/deposit"
+        name: deposit
+        meta:
+          id: req_bf9d1870c2fc4eb39f02fa32766072cc
+          created: 1767881078774
+          modified: 1767891761771
+          isPrivate: false
+          description: ""
+          sortKey: -1767881183862
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: amount
+              value: "60"
+              description: ""
+              disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6cc1532dde684ffc838dced3f62a5dfc',
+            'b64::JC50b2tlbi50b2tlbg==::46b', 'never', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.baseUrl }}/transfer"
+        name: transfer
+        meta:
+          id: req_891e7a72343d4f5b9b6e1c61701e0098
+          created: 1767881080119
+          modified: 1767891773348
+          isPrivate: false
+          description: ""
+          sortKey: -1767881183812
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: receiverEmail
+              value: lu-gustavo2011@live.com
+              description: ""
+              disabled: false
+            - name: amount
+              value: "60"
+              description: ""
+              disabled: false
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.2.0
+            description: ""
+            disabled: false
+        authentication:
+          type: bearer
+          token: "{% response 'body', 'req_6cc1532dde684ffc838dced3f62a5dfc',
+            'b64::JC50b2tlbi50b2tlbg==::46b', 'never', 60 %}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_55edf3243a4c68b1e2b61881d38e70d7706f6cf3
+    created: 1767878977440
+    modified: 1767878977440
+environments:
+  name: Base Environment
+  meta:
+    id: env_55edf3243a4c68b1e2b61881d38e70d7706f6cf3
+    created: 1767878977439
+    modified: 1767878977439
+    isPrivate: false
+  subEnvironments:
+    - name: LocalHost
+      meta:
+        id: env_0adfdfd8c1a0481290a1032455cd8a35
+        created: 1767879006161
+        modified: 1767887744133
+        isPrivate: false
+        sortKey: 1767879006161
+      data:
+        baseUrl: http://127.0.0.1:3333/development
+      color: "#1b21c5"

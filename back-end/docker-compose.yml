@@ -1,0 +1,57 @@
+services:
+  db:
+    container_name: '${APP_NAME}-db'
+    image: postgres:16-alpine
+    volumes:
+      - storage_db:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - app-network
+
+  api:
+    container_name: '${APP_NAME}-api'
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT}:3333"
+    environment:
+      - TZ=${TZ}
+      - APP_NAME=${APP_NAME}
+      - PORT=3333
+      - HOST=0.0.0.0
+      - NODE_ENV=${NODE_ENV}
+      - LOG_LEVEL=${LOG_LEVEL}
+      - APP_KEY=${APP_KEY}
+      - HASH_DRIVER=${HASH_DRIVER}
+      - DRIVE_DISK=${DRIVE_DISK}
+      - PREFIX=${PREFIX}
+      - DB_CONNECTION=${DB_CONNECTION}
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_DATABASE=${DB_DATABASE}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  storage_db:
